@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="ช่างขาวสร้างบ้าน รับเหมาก่อสร้าง ต่อเติม รีโนเวท ปูกระเบื้อง งานพื้น งานหลังคา และงานช่างครบวงจร">
+  <title>ช่างขาวสร้างบ้าน | รับเหมาก่อสร้างและรีโนเวท</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101010;--panel:#191919;--gold:#c9a45c;--gold2:#e5c783;--muted:#b6b1a7;--white:#f7f4ed}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'Prompt',sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topline{height:4px;background:linear-gradient(90deg,#80602b,var(--gold2),#80602b)}
+    header{position:sticky;top:0;z-index:20;background:rgba(15,15,15,.94);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff15}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.2px}.brand-logo{width:58px;height:58px;object-fit:contain;border-radius:6px;background:#000}
+    .brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;font-weight:400;margin-top:-5px}
+    nav{display:flex;align-items:center;gap:27px;font-size:14px;color:#ddd}nav a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:3px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#17130b;font-weight:600;border:0;cursor:pointer;transition:.2s}.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+    .btn-outline{border:1px solid var(--gold);background:transparent;color:var(--gold2)}.menu-btn{display:none;background:none;border:1px solid #555;color:white;padding:7px 11px}
+    .hero{min-height:660px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(8,8,8,.96) 0%,rgba(8,8,8,.83) 47%,rgba(8,8,8,.22) 100%),url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg))}
+    .hero-content{position:relative;z-index:1;max-width:680px;padding:90px 0}
+    .eyebrow{color:var(--gold2);letter-spacing:3px;font-size:12px;font-weight:500;text-transform:uppercase}
+    h1{font-size:clamp(39px,6vw,68px);line-height:1.18;margin:18px 0 22px;font-weight:600}h1 em{font-style:normal;color:var(--gold2)}
+    .hero p{color:#ddd;max-width:560px;font-size:17px;margin-bottom:30px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:48px;color:#ddd;font-size:13px}.trust strong{display:block;color:var(--gold2);font-size:19px}
+    section{padding:90px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 45px}.section-head .eyebrow{margin-bottom:9px}.section-head h2{font-size:clamp(28px,4vw,42px);margin:0 0 12px}.section-head p{color:var(--muted);margin:0}
+    .gold-line{width:58px;height:2px;background:var(--gold);margin:17px auto}
+    .services{background:#151515}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .service{padding:28px;background:linear-gradient(145deg,#202020,#151515);border:1px solid #ffffff12;min-height:190px;transition:.25s}.service:hover{border-color:#c9a45c80;transform:translateY(-4px)}
+    .service-icon{font-size:25px;color:var(--gold2);margin-bottom:12px}.service h3{margin:0 0 8px;font-size:19px}.service p{margin:0;color:var(--muted);font-size:14px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}.about-photo{min-height:430px;background:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85') center/cover;position:relative}
+    .about-photo:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:-1}.about-copy h2{font-size:38px;line-height:1.25;margin:12px 0 18px}.about-copy p{color:var(--muted)}.checklist{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}.checklist span:before{content:"✓";color:var(--gold2);margin-right:9px}
+    .projects{background:#151515}.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.project{position:relative;overflow:hidden;background:#222;min-height:245px}.project img{width:100%;height:245px;object-fit:cover;display:block;transition:.4s}.project:hover img{transform:scale(1.05)}.project-label{position:absolute;inset:auto 0 0;padding:36px 18px 15px;background:linear-gradient(transparent,rgba(0,0,0,.88))}.project-label b{display:block}.project-label small{color:#e1c27d}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.step{border-top:1px solid #554629;padding-top:18px}.step b{color:var(--gold2);font-size:28px}.step h3{margin:6px 0}.step p{font-size:14px;color:var(--muted);margin:0}
+    .contact{background:linear-gradient(110deg,#171717,#101010)}.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px}.contact-info h2{font-size:38px;line-height:1.25;margin:12px 0}.contact-info p{color:var(--muted)}.contact-item{padding:15px 0;border-bottom:1px solid #ffffff18}.contact-item small{display:block;color:var(--gold2)}.contact-form{background:#1b1b1b;border:1px solid #ffffff18;padding:30px}
+    label{display:block;font-size:13px;color:#ddd;margin:0 0 6px}input,textarea{width:100%;padding:13px 14px;background:#111;border:1px solid #393939;color:white;outline:none;border-radius:2px;margin-bottom:15px}input:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:110px;resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.contact-form .btn{width:100%}.form-note{font-size:11px;color:#aaa;margin:10px 0 0}.line-card{display:flex;align-items:center;gap:16px;margin-top:22px;padding:16px;background:#1b1b1b;border:1px solid #ffffff18}.line-card img{width:116px;height:116px;object-fit:contain;background:#fff;padding:5px;border-radius:6px}.line-card p{font-size:13px;margin:5px 0;color:var(--muted)}.line-link{color:#62dc91;font-weight:600;text-decoration:underline}
+    footer{padding:27px 0;border-top:1px solid #ffffff18;color:#aaa;font-size:12px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .float-contact{position:fixed;right:18px;bottom:18px;z-index:30;display:grid;gap:9px}.float-contact a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#17130b;font-weight:700;box-shadow:0 5px 22px #0008}.float-contact a.line{background:#18b95c;color:white}
+    @media(max-width:850px){nav{display:none;position:absolute;top:76px;left:0;right:0;background:#151515;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #333}nav.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}.service-grid,.project-grid{grid-template-columns:repeat(2,1fr)}.about-grid,.contact-grid{grid-template-columns:1fr}.about-photo{min-height:330px}.steps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.brand-logo{width:48px;height:48px}.brand{gap:8px}.line-card{align-items:flex-start}.line-card img{width:96px;height:96px}.container{width:min(100% - 30px,1140px)}.hero{min-height:600px;background-position:58% center}.hero-content{padding:75px 0}.hero p{font-size:15px}.trust{gap:18px}.service-grid,.project-grid,.steps{grid-template-columns:1fr}.service{min-height:0}.about-copy h2,.contact-info h2{font-size:30px}.checklist{grid-template-columns:1fr}.form-row{grid-template-columns:1fr;gap:0}section{padding:68px 0}.contact-form{padding:20px}}
+  </style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><img class="brand-logo" src="logo-chang-khao.jpg" alt="โลโก้ช่างขาวสร้างบ้าน"><div>ช่างขาวสร้างบ้าน<small>CONSTRUCTION & RENOVATION</small></div></a>
+    <nav id="nav"><a href="#home">หน้าแรก</a><a href="#services">บริการของเรา</a><a href="#about">เกี่ยวกับเรา</a><a href="#projects">ผลงาน</a><a href="#contact">ติดต่อเรา</a></nav>
+    <a class="btn" href="tel:0947073603">โทรปรึกษาช่าง</a>
+    <button class="menu-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container"><div class="hero-content">
+      <div class="eyebrow">รับเหมาก่อสร้าง • ต่อเติม • รีโนเวท</div>
+      <h1>ช่างขาวสร้างบ้าน<br><em>รับเหมาก่อสร้าง</em></h1>
+      <p>งานช่างคุณภาพ ดูแลทุกขั้นตอน ตั้งแต่งานปูกระเบื้อง ต่อเติมบ้าน รีโนเวท ไปจนถึงงานก่อสร้าง พร้อมให้คำปรึกษาและประเมินหน้างาน</p>
+      <div class="hero-actions"><a class="btn" href="#contact">ขอประเมินราคา</a><a class="btn btn-outline" href="tel:0947073603">โทร 094-707-3603</a></div>
+      <div class="trust"><div><strong>ครบวงจร</strong>บริการงานช่าง</div><div><strong>ใส่ใจ</strong>คุณภาพทุกขั้นตอน</div><div><strong>ตรงไปตรงมา</strong>คุยงานชัดเจน</div></div>
+    </div></div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container"><div class="section-head"><div class="eyebrow">OUR SERVICES</div><h2>บริการของเรา</h2><div class="gold-line"></div><p>ดูแลงานก่อสร้างและปรับปรุงบ้าน ด้วยทีมช่างและการทำงานอย่างเป็นระบบ</p></div>
+      <div class="service-grid">
+        <article class="service"><div class="service-icon">▦</div><h3>ปูกระเบื้อง</h3><p>ปูกระเบื้องพื้นและผนัง ทั้งขนาดมาตรฐานและแผ่นใหญ่ เก็บรายละเอียดแนวร่องและขอบงาน</p></article>
+        <article class="service"><div class="service-icon">⌂</div><h3>ต่อเติมบ้าน</h3><p>ต่อเติมครัว โรงจอดรถ ห้องเพิ่ม และพื้นที่ใช้สอยให้เหมาะกับบ้านของคุณ</p></article>
+        <article class="service"><div class="service-icon">◇</div><h3>รีโนเวทบ้าน</h3><p>ปรับปรุงพื้นที่เก่าให้กลับมาสวยงาม ใช้งานได้ดี และตอบโจทย์การอยู่อาศัย</p></article>
+        <article class="service"><div class="service-icon">▤</div><h3>ปรับปรุงห้องน้ำ</h3><p>รื้อถอน ปูกระเบื้อง ทำพื้นและผนัง ปรับปรุงห้องน้ำตามแบบและงบประมาณ</p></article>
+        <article class="service"><div class="service-icon">▱</div><h3>งานพื้นและคอนกรีต</h3><p>เท ปรับระดับ ขัดมัน และเก็บผิวพื้นคอนกรีตให้เรียบร้อย</p></article>
+        <article class="service"><div class="service-icon">⚒</div><h3>งานช่างทั่วไป</h3><p>งานฉาบ ทาสี ฝ้า หลังคาเหล็ก งานเชื่อม และงานซ่อมแซมภายในบ้าน</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about"><div class="container about-grid">
+    <div class="about-photo" role="img" aria-label="ภาพบ้านสไตล์โมเดิร์น"></div>
+    <div class="about-copy"><div class="eyebrow">WHY CHOOSE US</div><h2>งานดี มีมาตรฐาน<br><span style="color:var(--gold2)">ใส่ใจเหมือนบ้านตัวเอง</span></h2>
+      <p>ช่างขาวสร้างบ้าน พร้อมดูแลงานตั้งแต่วางแผน ประเมินราคา ไปจนถึงส่งมอบงาน เราให้ความสำคัญกับการสื่อสารที่ชัดเจน รายละเอียดงาน และความเรียบร้อยในทุกขั้นตอน</p>
+      <div class="checklist"><span>ประเมินงานก่อนเริ่ม</span><span>แจ้งรายละเอียดชัดเจน</span><span>ดูแลคุณภาพงาน</span><span>ให้คำปรึกษาตามงบ</span></div>
+      <p style="margin-top:28px"><a class="btn" href="#contact">พูดคุยกับเรา</a></p>
+    </div>
+  </div></section>
+
+  <section class="projects" id="projects"><div class="container">
+    <div class="section-head"><div class="eyebrow">OUR PORTFOLIO</div><h2>ตัวอย่างผลงาน</h2><div class="gold-line"></div><p>ตัวอย่างผลงานของช่างขาวสร้างบ้าน</p></div>
+    <div class="project-grid">
+      <article class="project"><img src="636840132_122113271907197655_2257279920958452415_n.jpg" alt="ตัวอย่างงานตกแต่งภายใน" loading="lazy"><div class="project-label"><b>งานตกแต่งและรีโนเวท</b><small>INTERIOR RENOVATION</small></div></article>
+      <article class="project"><img src="636710557_122113271781197655_6410809038334263259_n.jpg" alt="ตัวอย่างงานบ้านและห้องครัว" loading="lazy"><div class="project-label"><b>งานปรับปรุงพื้นที่ภายใน</b><small>HOME IMPROVEMENT</small></div></article>
+      <article class="project"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="ตัวอย่างบ้านโมเดิร์น" loading="lazy"><div class="project-label"><b>งานบ้านสไตล์โมเดิร์น</b><small>MODERN HOME</small></div></article>
+    </div>
+    <p style="text-align:center;color:#aaa;font-size:12px;margin-top:18px">  ช่างขาวสร้างบ้าน 
+	
+  </p>
+  </div></section>
+
+  <section><div class="container"><div class="section-head"><div class="eyebrow">HOW WE WORK</div><h2>ขั้นตอนการทำงาน</h2><div class="gold-line"></div><p>เริ่มต้นง่าย ๆ เพียงส่งรายละเอียดงานให้เรา</p></div>
+    <div class="steps"><div class="step"><b>01</b><h3>พูดคุยรายละเอียด</h3><p>แจ้งประเภทงาน สถานที่ และความต้องการเบื้องต้น</p></div><div class="step"><b>02</b><h3>ประเมินหน้างาน</h3><p>ตรวจสอบพื้นที่และรายละเอียดเพื่อประเมินราคา</p></div><div class="step"><b>03</b><h3>สรุปขอบเขตงาน</h3><p>ตกลงวัสดุ ราคา ระยะเวลา และรายละเอียดก่อนเริ่ม</p></div><div class="step"><b>04</b><h3>เริ่มดำเนินงาน</h3><p>ลงมือทำงาน ติดตามความคืบหน้า และส่งมอบงาน</p></div></div>
+  </div></section>
+
+  <section class="contact" id="contact"><div class="container contact-grid">
+    <div class="contact-info"><div class="eyebrow">CONTACT US</div><h2>มีงานให้เราดูแล<br><span style="color:var(--gold2)">ติดต่อช่างขาวได้เลย</span></h2><p>ส่งรูปหน้างานหรือรายละเอียดเบื้องต้น เพื่อพูดคุยและประเมินงานได้สะดวกยิ่งขึ้น</p>
+      <div class="contact-item"><small>โทรศัพท์</small><a href="tel:0947073603">094-707-3603</a></div>
+      <div class="contact-item"><small>พื้นที่ให้บริการ</small>นนทบุรี • นครปฐม • กรุงเทพฯ และพื้นที่ใกล้เคียง</div>
+      <div class="contact-item"><small>Facebook</small><span>ช่างขาวสร้างบ้าน</span></div>
+      <div class="line-card"><img src="line-qr.jpg" alt="QR Code เพิ่มเพื่อน LINE แอดมิน"><div><strong>ติดต่อแอดมินทาง LINE</strong><p>สแกน QR Code หรือกดปุ่มด้านล่างเพื่อเพิ่มเพื่อน</p><a class="line-link" href="https://line.me/ti/p/9UWmZKNP_E" target="_blank" rel="noopener">เพิ่มเพื่อน LINE</a></div></div>
+      <p style="font-size:12px">* พื้นที่และวันเข้าประเมินงาน กรุณาสอบถามล่วงหน้า</p>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <h3 style="margin:0 0 20px">ส่งรายละเอียดงาน</h3>
+      <div class="form-row"><div><label for="name">ชื่อผู้ติดต่อ</label><input id="name" name="name" placeholder="ชื่อของคุณ" required></div><div><label for="phone">เบอร์โทรศัพท์</label><input id="phone" name="phone" type="tel" placeholder="เบอร์ที่ติดต่อได้" required></div></div>
+      <label for="job">ประเภทงาน</label><input id="job" name="job" placeholder="เช่น ปูกระเบื้อง / ต่อเติม / รีโนเวท" required>
+      <label for="area">สถานที่หน้างาน</label><input id="area" name="area" placeholder="อำเภอ / จังหวัด">
+      <label for="detail">รายละเอียดเพิ่มเติม</label><textarea id="detail" name="detail" placeholder="ขนาดพื้นที่ รายละเอียดงาน หรืองบประมาณโดยประมาณ"></textarea>
+      <button class="btn" type="submit">ส่งข้อมูลผ่าน LINE</button>
+      <p class="form-note"></p>
+    </form>
+  </div></section>
+</main>
+<footer><div class="container footer-row"><div>© <span id="year"></span> ช่างขาวสร้างบ้าน. สงวนลิขสิทธิ์</div><div>รับเหมาก่อสร้าง • ต่อเติม • รีโนเวท • ปูกระเบื้อง</div></div></footer>
+<div class="float-contact"><a href="tel:0947073603" aria-label="โทรหาช่าง">☎</a><a class="line" href="https://line.me/ti/p/9UWmZKNP_E" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อน LINE">LINE</a></div>
+<script>
+  const LINE_PROFILE_URL = "https://line.me/ti/p/9UWmZKNP_E";
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+  document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+  document.getElementById('contactForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const d = new FormData(this);
+    const msg = `สวัสดีครับ สนใจใช้บริการช่างขาวสร้างบ้าน\nชื่อ: ${d.get('name')}\nเบอร์โทร: ${d.get('phone')}\nประเภทงาน: ${d.get('job')}\nสถานที่: ${d.get('area')||'-'}\nรายละเอียด: ${d.get('detail')||'-'}`;
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(msg);
+        copied = true;
+      }
+    } catch (err) {}
+    if (!copied) {
+      const helper = document.createElement('textarea');
+      helper.value = msg;
+      helper.setAttribute('readonly','');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      try { copied = document.execCommand('copy'); } catch (err) {}
+      helper.remove();
+    }
+    window.open(LINE_PROFILE_URL, '_blank', 'noopener');
+    if (copied) {
+      alert('คัดลอกรายละเอียดงานแล้วครับ เมื่อเข้า LINE ให้เปิดแชตแอดมิน วางข้อความ แล้วกดส่งได้เลย');
+    } else {
+      alert('เปิด LINE แอดมินแล้วครับ หากข้อความไม่ถูกคัดลอก กรุณากลับมาคัดลอกรายละเอียดจากแบบฟอร์มแล้ววางในแชต LINE');
+    }
+  });
+</script>
+</body>
+</html>
